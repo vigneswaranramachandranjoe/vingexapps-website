@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../responsive/responsive_breakpoints.dart';
 import 'app_colors.dart';
 
-/// Centralized editorial typography system for VingnxApps design system.
+/// Centralized editorial typography system for Vignex Apps design system.
 /// Standardized font hierarchy, heights, weights, and responsive scaling.
 class AppTypography {
   static const String fontFamily = 'Manrope';

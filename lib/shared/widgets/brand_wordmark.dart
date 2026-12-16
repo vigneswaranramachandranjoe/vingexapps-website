@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 
-/// Minimal, editorial brand wordmark for VingnxApps with an accent dot indicator.
+/// Minimal, editorial brand wordmark for Vignex Apps with an accent dot indicator.
 class BrandWordmark extends StatelessWidget {
   final bool isDark;
   final double fontSize;
@@ -39,7 +39,7 @@ class BrandWordmark extends StatelessWidget {
               color: textColor,
             ),
             children: const [
-              TextSpan(text: 'Vingnx'),
+              TextSpan(text: 'Vignex'),
               TextSpan(
                 text: 'Apps',
                 style: TextStyle(fontWeight: FontWeight.w400),

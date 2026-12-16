@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/animations/animation_widgets.dart';
+import '../../../core/animations/app_animations.dart';
+import '../../../core/constants/app_constants.dart';
+import '../../../core/constants/app_icons.dart';
+import '../../../core/responsive/responsive_helpers.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_typography.dart';
+import '../../../shared/widgets/primary_button.dart';
+import '../../../shared/widgets/section_container.dart';
+
+/// Services Page Closing Call-to-Action Section.
+class ServicesCta extends StatelessWidget {
+  const ServicesCta({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = context.isMobile;
+
+    return SectionContainer(
+      backgroundColor: AppColors.darkBackground,
+      verticalPadding: isMobile ? AppSpacing.section : AppSpacing.sectionLarge,
+      child: SlideIn(
+        direction: SlideDirection.up,
+        distance: 24,
+        child: Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            gradient: RadialGradient(
+              center: Alignment.topRight,
+              radius: 1.5,
+              colors: [
+                AppColors.accent.withValues(alpha: 0.15),
+                Colors.transparent,
+              ],
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'START A CONVERSATION',
+                style: AppTypography.eyebrow.copyWith(
+                  color: AppColors.accent,
+                ),
+              ),
+              AppSpacing.vLg,
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 800),
+                child: Text(
+                  'Have a project in mind?',
+                  style: AppTypography.responsiveDisplay(context).copyWith(
+                    color: AppColors.white,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -1.2,
+                  ),
+                ),
+              ),
+              AppSpacing.vMd,
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 680),
+                child: Text(
+                  "Let's discuss your requirements and explore how we can build the right digital solution for your business.",
+                  style: AppTypography.bodyLarge.copyWith(
+                    color: AppColors.mutedText,
+                    height: 1.6,
+                  ),
+                ),
+              ),
+              AppSpacing.vXxl,
+              PrimaryButton(
+                text: 'Start a Project',
+                trailingIcon: AppIcons.arrowRight,
+                size: AppButtonSize.large,
+                onPressed: () => context.go(AppConstants.routeContact),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Centralized color definitions for the VingnxApps design system.
+/// Centralized color definitions for the Vignex Apps design system.
 /// Uses semantic names to support light and dark sections across the application.
 class AppColors {
   // Backgrounds

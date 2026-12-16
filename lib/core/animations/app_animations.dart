@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Centralized animation durations and curves for VingnxApps site.
+/// Centralized animation durations and curves for Vignex Apps site.
 class AppAnimations {
   static const Duration fast = Duration(milliseconds: 200);
   static const Duration normal = Duration(milliseconds: 350);

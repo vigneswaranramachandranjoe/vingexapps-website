@@ -31,11 +31,16 @@ class AppHeader extends StatefulWidget implements PreferredSizeWidget {
 class _AppHeaderState extends State<AppHeader> {
   OverlayEntry? _overlayEntry;
 
-  void _openMobileMenu() {
+  void _openMobileMenu(String currentRoute) {
     if (_overlayEntry != null) return;
     _overlayEntry = OverlayEntry(
       builder: (context) => MobileNavOverlay(
+        currentRoute: currentRoute,
         onClose: _closeMobileMenu,
+        onNavigate: (route) {
+          _closeMobileMenu();
+          if (mounted) context.go(route);
+        },
       ),
     );
     Overlay.of(context).insert(_overlayEntry!);
@@ -61,10 +66,15 @@ class _AppHeaderState extends State<AppHeader> {
     final bgColor = isDarkHeader ? Colors.transparent : AppColors.background;
     final borderColor = isDarkHeader ? AppColors.white.withValues(alpha: 0.12) : AppColors.border;
 
-    return Container(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeInOut,
       height: 88,
       decoration: BoxDecoration(
         color: bgColor,
+        boxShadow: isDarkHeader ? const [] : [
+          BoxShadow(color: AppColors.black.withValues(alpha: 0.045), blurRadius: 12, offset: const Offset(0, 3)),
+        ],
         border: Border(
           bottom: BorderSide(color: borderColor, width: 1),
         ),
@@ -110,7 +120,7 @@ class _AppHeaderState extends State<AppHeader> {
                   color: isDarkHeader ? AppColors.white : AppColors.primaryText,
                   size: 26,
                 ),
-                onPressed: _openMobileMenu,
+                onPressed: () => _openMobileMenu(currentRoute),
                 tooltip: 'Open Menu',
               ),
           ],

@@ -9,7 +9,7 @@ import '../../core/theme/app_typography.dart';
 import 'page_container.dart';
 import 'section_divider.dart';
 
-/// SiteFooter (AppFooter): Complete, premium dark footer for VingnxApps website.
+/// SiteFooter (AppFooter): Complete, premium dark footer for Vignex Apps website.
 /// Includes company branding, navigation links, services list, configurable contact details,
 /// social channels, and copyright notice.
 class AppFooter extends StatelessWidget {
@@ -111,7 +111,6 @@ class AppFooter extends StatelessWidget {
               const _FooterNavLink(title: 'About Us', route: AppConstants.routeAbout),
               const _FooterNavLink(title: 'Services', route: AppConstants.routeServices),
               const _FooterNavLink(title: 'Solutions', route: AppConstants.routeSolutions),
-              const _FooterNavLink(title: 'Our Work', route: AppConstants.routePortfolio),
               const _FooterNavLink(title: 'Contact', route: AppConstants.routeContact),
             ],
           ),
@@ -188,7 +187,6 @@ class AppFooter extends StatelessWidget {
         const _FooterNavLink(title: 'About Us', route: AppConstants.routeAbout),
         const _FooterNavLink(title: 'Services', route: AppConstants.routeServices),
         const _FooterNavLink(title: 'Solutions', route: AppConstants.routeSolutions),
-        const _FooterNavLink(title: 'Our Work', route: AppConstants.routePortfolio),
         const _FooterNavLink(title: 'Contact', route: AppConstants.routeContact),
 
         AppSpacing.vXl,

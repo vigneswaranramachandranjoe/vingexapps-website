@@ -9,10 +9,10 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
 
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const VingnxApp());
+    await tester.pumpWidget(const VignexApp());
 
     // Verify that the app brand is present (header brand).
-    expect(find.text('VingnxApps'), findsAtLeastNWidgets(1));
+    expect(find.text('VignexApps'), findsAtLeastNWidgets(1));
 
     // Reset view size
     addTearDown(tester.view.resetPhysicalSize);

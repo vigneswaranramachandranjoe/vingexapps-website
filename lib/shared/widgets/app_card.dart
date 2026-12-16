@@ -3,7 +3,7 @@ import '../../core/animations/app_animations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 
-/// Minimal reusable card component adhering to the VingnxApps editorial visual system.
+/// Minimal reusable card component adhering to the Vignex Apps editorial visual system.
 /// Used selectively for feature grids, service items, or portfolio highlights.
 class AppCard extends StatefulWidget {
   final Widget child;

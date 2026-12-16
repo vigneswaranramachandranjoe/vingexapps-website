@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Centralized icon definitions for VingnxApps website.
+/// Centralized icon definitions for Vignex Apps website.
 /// Uses standard Flutter Icons to maintain a unified, clean visual style across all pages.
 class AppIcons {
   // Navigation & Directional
