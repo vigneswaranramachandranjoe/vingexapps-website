@@ -86,72 +86,73 @@ class CompanyIntroduction extends StatelessWidget {
             ],
           ),
         ),
-        AppSpacing.hXxl,
-        // Right Column: Visual Artwork Canvas
-        Expanded(
-          flex: 5,
-          child: Container(
-            height: 380,
-            decoration: BoxDecoration(
-              color: AppColors.darkBackground,
-              borderRadius: BorderRadius.circular(8),
-              gradient: RadialGradient(
-                center: Alignment.topRight,
-                radius: 1.4,
-                colors: [
-                  AppColors.accent.withValues(alpha: 0.2),
-                  AppColors.darkBackground,
-                ],
-              ),
-              border: Border.all(color: AppColors.borderDark, width: 1),
-            ),
-            padding: const EdgeInsets.all(32),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'VIGNEX APPS ARCHITECTURE',
-                      style: AppTypography.eyebrow.copyWith(
-                        color: AppColors.accent,
-                        fontSize: 10,
-                        letterSpacing: 1.2,
-                      ),
-                    ),
-                    const Icon(
-                      Icons.code,
-                      size: 20,
-                      color: AppColors.white,
-                    ),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Technology. Design. Innovation.',
-                      style: AppTypography.h2.copyWith(
-                        color: AppColors.white,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    AppSpacing.vSm,
-                    Text(
-                      'Engineering digital solutions built around efficiency, reliability, and human-centered user experience.',
-                      style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.mutedText,
-                        height: 1.5,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
+        // AppSpacing.hXxl,
+        // // Right Column: Visual Artwork Canvas
+        // Expanded(
+        //   flex: 5,
+        //   child: Container(
+        //     height: 380,
+        //     decoration: BoxDecoration(
+        //       color: AppColors.darkBackground,
+        //       borderRadius: BorderRadius.circular(8),
+        //       gradient: RadialGradient(
+        //         center: Alignment.topRight,
+        //         radius: 1.4,
+        //         colors: [
+        //           AppColors.accent.withValues(alpha: 0.2),
+        //           AppColors.darkBackground,
+        //         ],
+        //       ),
+        //       border: Border.all(color: AppColors.borderDark, width: 1),
+        //     ),
+        //     padding: const EdgeInsets.all(32),
+        //     child: Column(
+        //       crossAxisAlignment: CrossAxisAlignment.start,
+        //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        //       children: [
+        //         Row(
+        //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        //           children: [
+        //             Text(
+        //               'VIGNEX APPS ARCHITECTURE',
+        //               style: AppTypography.eyebrow.copyWith(
+        //                 color: AppColors.accent,
+        //                 fontSize: 10,
+        //                 letterSpacing: 1.2,
+        //               ),
+        //             ),
+        //             const Icon(
+        //               Icons.code,
+        //               size: 20,
+        //               color: AppColors.white,
+        //             ),
+        //           ],
+        //         ),
+        //         Column(
+        //           crossAxisAlignment: CrossAxisAlignment.start,
+        //           children: [
+        //             Text(
+        //               'Technology. Design. Innovation.',
+        //               style: AppTypography.h2.copyWith(
+        //                 color: AppColors.white,
+        //                 fontWeight: FontWeight.w700,
+        //               ),
+        //             ),
+        //             AppSpacing.vSm,
+        //             Text(
+        //               'Engineering digital solutions built around efficiency, reliability, and human-centered user experience.',
+        //               style: AppTypography.bodySmall.copyWith(
+        //                 color: AppColors.mutedText,
+        //                 height: 1.5,
+        //               ),
+        //             ),
+        //           ],
+        //         ),
+        //       ],
+        //     ),
+        //   ),
+        // ),
+     
       ],
     );
   }

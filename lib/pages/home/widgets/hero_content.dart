@@ -45,7 +45,7 @@ class HeroContent extends StatelessWidget {
       alignment: Alignment.centerLeft,
       child: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: isMobile ? 20 : (isTablet ? 40 : 60),
+          horizontal: 0, // PageContainer already adds the side space
           vertical: isMobile ? 30 : 40,
         ),
         child: ConstrainedBox(

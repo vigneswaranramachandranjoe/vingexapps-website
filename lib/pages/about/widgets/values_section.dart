@@ -4,7 +4,7 @@ import '../../../core/animations/app_animations.dart';
 import '../../../core/responsive/responsive_helpers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_typography.dart';
+import '../../../shared/widgets/feature_card.dart';
 import '../../../shared/widgets/section_container.dart';
 import '../../../shared/widgets/section_heading.dart';
 import '../data/about_data.dart';
@@ -44,88 +44,17 @@ class ValuesSection extends StatelessWidget {
                 crossAxisCount: columnCount,
                 crossAxisSpacing: 20,
                 mainAxisSpacing: 20,
-                childAspectRatio: context.isMobile ? 1.9 : 1.65,
+                mainAxisExtent: 240,
               ),
               itemBuilder: (context, index) {
-                return _ValueCard(item: AboutData.values[index]);
+                final item = AboutData.values[index];
+                return FeatureCard(
+                  icon: item.icon,
+                  label: 'VALUE',
+                  title: item.title,
+                  subtitle: item.description,
+                );
               },
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ValueCard extends StatefulWidget {
-  final ValueItemData item;
-
-  const _ValueCard({required this.item});
-
-  @override
-  State<_ValueCard> createState() => _ValueCardState();
-}
-
-class _ValueCardState extends State<_ValueCard> {
-  bool _isHovered = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      onEnter: (_) => setState(() => _isHovered = true),
-      onExit: (_) => setState(() => _isHovered = false),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: AppColors.background,
-          borderRadius: BorderRadius.circular(6),
-          border: Border.all(
-            color: _isHovered ? AppColors.accent : AppColors.border,
-            width: 1,
-          ),
-          boxShadow: _isHovered
-              ? [
-                  BoxShadow(
-                    color: AppColors.black.withValues(alpha: 0.04),
-                    blurRadius: 16,
-                    offset: const Offset(0, 4),
-                  ),
-                ]
-              : [],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: _isHovered ? AppColors.accent : AppColors.surface,
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: Icon(
-                widget.item.icon,
-                size: 22,
-                color: _isHovered ? AppColors.white : AppColors.primaryText,
-              ),
-            ),
-            const SizedBox(height: 24),
-            Text(
-              widget.item.title,
-              style: AppTypography.h3.copyWith(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: AppColors.primaryText,
-              ),
-            ),
-            AppSpacing.vXs,
-            Text(
-              widget.item.description,
-              style: AppTypography.bodySmall.copyWith(
-                color: AppColors.secondaryText,
-                height: 1.5,
-              ),
             ),
           ],
         ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vignexappsite/shared/widgets/grid_background.dart';
 import '../../../core/responsive/responsive_helpers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -24,18 +25,28 @@ class HeroSection extends StatelessWidget {
         fit: StackFit.passthrough,
         children: [
           // 1. Hero Background Image (Full Bleed, BoxFit.cover)
-          Positioned.fill(
-            child: Image.asset(
-              'assets/home_bg2.jpg',
-              fit: BoxFit.cover,
-              alignment: Alignment.center,
-              errorBuilder: (context, error, stackTrace) {
-                // Graceful fallback if asset loading encounters platform issue
-                return Container(color: const Color(0xFF071B66));
-              },
-            ),
-          ),
-
+          // Positioned.fill(
+          //   child: Image.asset(
+          //     'assets/home_bg2.jpg',
+          //     fit: BoxFit.cover,
+          //     alignment: Alignment.center,
+          //     errorBuilder: (context, error, stackTrace) {
+          //       // Graceful fallback if asset loading encounters platform issue
+          //       return Container(color: const Color(0xFF071B66));
+          //     },
+          //   ),
+          // ),
+GridBackground(
+  child: ConstrainedBox(
+    constraints: BoxConstraints(
+      minWidth: double.infinity,
+      minHeight: MediaQuery.sizeOf(context).height,
+    ),
+    // child: const Center(
+    //   child: Text('Your content here'),
+    // ),
+  ),
+),
           // 2. Cinematic Deep Navy Overlay (#071B66 Gradient)
    Positioned.fill(
   child: IgnorePointer(
@@ -75,8 +86,8 @@ class HeroSection extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 108, bottom: AppSpacing.sectionLarge),
             child: PageContainer(
-              maxWidth: AppSpacing.maxContentWidth,
-              alignment: Alignment.centerLeft,
+              maxWidth: 1440, // same as AppHeader, so the text lines up with the logo
+              alignment: Alignment.center,
               child: const HeroContent(),
             ),
           ),

@@ -1,3 +1,4 @@
+import 'brand_wordmark.dart';
 import 'package:flutter/material.dart';
 import '../../app/config/navigation_config.dart';
 import '../../core/animations/app_animations.dart';
@@ -92,11 +93,7 @@ class _MobileNavOverlayState extends State<MobileNavOverlay> with SingleTickerPr
   children: [
     GestureDetector(
       onTap: () => _navigateTo(AppConstants.routeHome),
-      child: Image.asset(
-        'assets/logo.png', // e.g. 'assets/images/vignex_logo.png'
-        height: 32,           // adjust to fit your header
-        fit: BoxFit.contain,
-      ),
+      child: const BrandWordmark(height: 32),
     ),
     IconButton(
       icon: const Icon(AppIcons.close, size: 28, color: AppColors.primaryText),

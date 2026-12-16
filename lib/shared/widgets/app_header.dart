@@ -90,10 +90,7 @@ class _AppHeaderState extends State<AppHeader> {
               cursor: SystemMouseCursors.click,
               child: GestureDetector(
                 onTap: () => context.go(AppConstants.routeHome),
-                child: BrandWordmark(
-                  fontSize: 20,
-                  isDark: isDarkHeader,
-                ),
+                child: const BrandWordmark(height: 80),
               ),
             ),
             // Navigation Links (Desktop & Laptop)
@@ -105,7 +102,6 @@ class _AppHeaderState extends State<AppHeader> {
                   return NavItemWidget(
                     item: item,
                     isActive: isActive,
-                    isDark: isDarkHeader,
                     onTap: () => context.go(item.route),
                   );
                 }).toList(),
@@ -117,7 +113,7 @@ class _AppHeaderState extends State<AppHeader> {
               IconButton(
                 icon: Icon(
                   AppIcons.menu,
-                  color: isDarkHeader ? AppColors.white : AppColors.primaryText,
+                  color: AppColors.primaryText,
                   size: 26,
                 ),
                 onPressed: () => _openMobileMenu(currentRoute),
