@@ -1,53 +1,37 @@
 import 'package:flutter/material.dart';
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_typography.dart';
+import '../../core/constants/app_constants.dart';
 
-/// Minimal, editorial brand wordmark for VingnxApps with an accent dot indicator.
+/// Brand logo for Vignex Apps, shared by the header, mobile menu and footer.
 class BrandWordmark extends StatelessWidget {
-  final bool isDark;
-  final double fontSize;
+  final double height;
+
+  /// Adds a white backing so the dark lettering stays readable on dark surfaces.
+  final bool onDark;
 
   const BrandWordmark({
     super.key,
-    this.isDark = false,
-    this.fontSize = 20,
+    this.height = 40,
+    this.onDark = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    final textColor = isDark ? AppColors.lightText : AppColors.primaryText;
+    final logo = Image.asset(
+      'assets/logo.png',
+      height: height,
+      fit: BoxFit.contain,
+      semanticLabel: AppConstants.appName,
+    );
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Container(
-          width: 8,
-          height: 8,
-          decoration: const BoxDecoration(
-            color: AppColors.accent,
-            shape: BoxShape.circle,
-          ),
-        ),
-        const SizedBox(width: 8),
-        RichText(
-          text: TextSpan(
-            style: AppTypography.h4.copyWith(
-              fontSize: fontSize,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.6,
-              color: textColor,
-            ),
-            children: const [
-              TextSpan(text: 'Vingnx'),
-              TextSpan(
-                text: 'Apps',
-                style: TextStyle(fontWeight: FontWeight.w400),
-              ),
-            ],
-          ),
-        ),
-      ],
+    if (!onDark) return logo;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: logo,
     );
   }
 }

@@ -11,7 +11,7 @@ enum AppIconSize {
   const AppIconSize(this.value);
 }
 
-/// Reusable icon component adhering to the VingnxApps design system.
+/// Reusable icon component adhering to the Vignex Apps design system.
 class AppIcon extends StatelessWidget {
   final IconData icon;
   final AppIconSize size;

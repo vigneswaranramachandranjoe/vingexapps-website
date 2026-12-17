@@ -17,10 +17,6 @@ class NavigationConfig {
       route: AppConstants.routeSolutions,
     ),
     NavigationItemModel(
-      title: 'Work',
-      route: AppConstants.routePortfolio,
-    ),
-    NavigationItemModel(
       title: 'About',
       route: AppConstants.routeAbout,
     ),

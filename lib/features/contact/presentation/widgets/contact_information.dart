@@ -63,35 +63,35 @@ class ContactInformation extends StatelessWidget {
         AppSpacing.vXxl,
 
         // Social Links
-        Text(
-          'FOLLOW OUR WORK',
-          style: AppTypography.eyebrow.copyWith(
-            fontSize: 11,
-            color: AppColors.primaryText,
-          ),
-        ),
-        AppSpacing.vLg,
-        Row(
-          children: [
-            _SocialPill(
-              label: 'LinkedIn',
-              icon: Icons.link_outlined,
-              url: ContactConfig.linkedinUrl,
-            ),
-            const SizedBox(width: 10),
-            _SocialPill(
-              label: 'GitHub',
-              icon: Icons.code_outlined,
-              url: ContactConfig.githubUrl,
-            ),
-            const SizedBox(width: 10),
-            _SocialPill(
-              label: 'Twitter / X',
-              icon: Icons.alternate_email_outlined,
-              url: ContactConfig.twitterUrl,
-            ),
-          ],
-        ),
+        // Text(
+        //   'FOLLOW OUR WORK',
+        //   style: AppTypography.eyebrow.copyWith(
+        //     fontSize: 11,
+        //     color: AppColors.primaryText,
+        //   ),
+        // ),
+        // AppSpacing.vLg,
+        // Row(
+        //   children: [
+        //     _SocialPill(
+        //       label: 'LinkedIn',
+        //       icon: Icons.link_outlined,
+        //       url: ContactConfig.linkedinUrl,
+        //     ),
+        //     const SizedBox(width: 10),
+        //     _SocialPill(
+        //       label: 'GitHub',
+        //       icon: Icons.code_outlined,
+        //       url: ContactConfig.githubUrl,
+        //     ),
+        //     const SizedBox(width: 10),
+        //     _SocialPill(
+        //       label: 'Twitter / X',
+        //       icon: Icons.alternate_email_outlined,
+        //       url: ContactConfig.twitterUrl,
+        //     ),
+        //   ],
+        // ),
       ],
     );
   }

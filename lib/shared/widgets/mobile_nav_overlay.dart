@@ -1,5 +1,5 @@
+import 'brand_wordmark.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import '../../app/config/navigation_config.dart';
 import '../../core/animations/app_animations.dart';
 import '../../core/constants/app_constants.dart';
@@ -7,16 +7,19 @@ import '../../core/constants/app_icons.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
-import 'brand_wordmark.dart';
 import 'primary_button.dart';
 
 /// Fullscreen mobile navigation overlay with smooth animated slide & fade transition.
 class MobileNavOverlay extends StatefulWidget {
+  final String currentRoute;
   final VoidCallback onClose;
+  final ValueChanged<String> onNavigate;
 
   const MobileNavOverlay({
     super.key,
+    required this.currentRoute,
     required this.onClose,
+    required this.onNavigate,
   });
 
   @override
@@ -57,9 +60,8 @@ class _MobileNavOverlayState extends State<MobileNavOverlay> with SingleTickerPr
 
   void _navigateTo(String route) async {
     await _controller.reverse();
-    widget.onClose();
     if (mounted) {
-      context.go(route);
+      widget.onNavigate(route);
     }
   }
 
@@ -71,8 +73,6 @@ class _MobileNavOverlayState extends State<MobileNavOverlay> with SingleTickerPr
 
   @override
   Widget build(BuildContext context) {
-    final currentRoute = GoRouterState.of(context).matchedLocation;
-
     return FadeTransition(
       opacity: _fadeAnimation,
       child: SlideTransition(
@@ -88,20 +88,20 @@ class _MobileNavOverlayState extends State<MobileNavOverlay> with SingleTickerPr
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Top Header Row
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      GestureDetector(
-                        onTap: () => _navigateTo(AppConstants.routeHome),
-                        child: const BrandWordmark(fontSize: 22),
-                      ),
-                      IconButton(
-                        icon: const Icon(AppIcons.close, size: 28, color: AppColors.primaryText),
-                        onPressed: _handleClose,
-                        tooltip: 'Close Menu',
-                      ),
-                    ],
-                  ),
+                 Row(
+  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  children: [
+    GestureDetector(
+      onTap: () => _navigateTo(AppConstants.routeHome),
+      child: const BrandWordmark(height: 32),
+    ),
+    IconButton(
+      icon: const Icon(AppIcons.close, size: 28, color: AppColors.primaryText),
+      onPressed: _handleClose,
+      tooltip: 'Close Menu',
+    ),
+  ],
+),
                   AppSpacing.vXxl,
                   // Nav Items List
                   Expanded(
@@ -110,7 +110,7 @@ class _MobileNavOverlayState extends State<MobileNavOverlay> with SingleTickerPr
                       separatorBuilder: (_, __) => const Divider(color: AppColors.border, height: 1),
                       itemBuilder: (context, index) {
                         final item = NavigationConfig.mainNavItems[index];
-                        final isActive = currentRoute == item.route;
+                        final isActive = widget.currentRoute == item.route;
 
                         return ListTile(
                           contentPadding: const EdgeInsets.symmetric(vertical: 8),

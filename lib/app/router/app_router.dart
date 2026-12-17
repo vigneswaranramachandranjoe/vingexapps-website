@@ -1,23 +1,21 @@
 import 'package:go_router/go_router.dart';
+
 import '../../core/constants/app_constants.dart';
-import '../../features/home/presentation/pages/home_page.dart';
-import '../../features/about/presentation/pages/about_page.dart';
-import '../../features/services/presentation/pages/services_page.dart';
-import '../../features/solutions/presentation/pages/solutions_page.dart';
-import '../../features/portfolio/presentation/pages/portfolio_page.dart';
-import '../../features/contact/presentation/pages/contact_page.dart';
+import '../../pages/home_page.dart';
+import '../../pages/about_page.dart';
+import '../../pages/services_page.dart';
+import '../../pages/solutions_page.dart';
+import '../../pages/contact_page.dart';
 
 class AppRouter {
+  AppRouter._();
+
   static final GoRouter router = GoRouter(
     initialLocation: AppConstants.routeHome,
     routes: [
       GoRoute(
         path: AppConstants.routeHome,
         builder: (context, state) => const HomePage(),
-      ),
-      GoRoute(
-        path: AppConstants.routeAbout,
-        builder: (context, state) => const AboutPage(),
       ),
       GoRoute(
         path: AppConstants.routeServices,
@@ -28,8 +26,8 @@ class AppRouter {
         builder: (context, state) => const SolutionsPage(),
       ),
       GoRoute(
-        path: AppConstants.routePortfolio,
-        builder: (context, state) => const PortfolioPage(),
+        path: AppConstants.routeAbout,
+        builder: (context, state) => const AboutPage(),
       ),
       GoRoute(
         path: AppConstants.routeContact,

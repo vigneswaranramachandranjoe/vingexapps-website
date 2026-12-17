@@ -3,8 +3,8 @@ import '../core/constants/app_constants.dart';
 import '../core/theme/app_theme.dart';
 import 'router/app_router.dart';
 
-class VingnxApp extends StatelessWidget {
-  const VingnxApp({super.key});
+class VignexApp extends StatelessWidget {
+  const VignexApp({super.key});
 
   @override
   Widget build(BuildContext context) {

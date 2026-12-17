@@ -6,10 +6,11 @@ import '../../core/responsive/responsive_helpers.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
+import 'brand_wordmark.dart';
 import 'page_container.dart';
 import 'section_divider.dart';
 
-/// SiteFooter (AppFooter): Complete, premium dark footer for VingnxApps website.
+/// SiteFooter (AppFooter): Complete, premium dark footer for Vignex Apps website.
 /// Includes company branding, navigation links, services list, configurable contact details,
 /// social channels, and copyright notice.
 class AppFooter extends StatelessWidget {
@@ -55,14 +56,7 @@ class AppFooter extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                AppConstants.appName,
-                style: AppTypography.h3.copyWith(
-                  color: AppColors.white,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.5,
-                ),
-              ),
+              const BrandWordmark(height: 56, onDark: true),
               AppSpacing.vMd,
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 320),
@@ -73,28 +67,6 @@ class AppFooter extends StatelessWidget {
                     height: 1.6,
                   ),
                 ),
-              ),
-              AppSpacing.vLg,
-              Row(
-                children: [
-                  _SocialIconButton(
-                    icon: Icons.link_outlined,
-                    label: 'LinkedIn',
-                    onTap: () {},
-                  ),
-                  const SizedBox(width: 12),
-                  _SocialIconButton(
-                    icon: Icons.code_outlined,
-                    label: 'GitHub',
-                    onTap: () {},
-                  ),
-                  const SizedBox(width: 12),
-                  _SocialIconButton(
-                    icon: Icons.alternate_email_outlined,
-                    label: 'Twitter/X',
-                    onTap: () {},
-                  ),
-                ],
               ),
             ],
           ),
@@ -111,7 +83,6 @@ class AppFooter extends StatelessWidget {
               const _FooterNavLink(title: 'About Us', route: AppConstants.routeAbout),
               const _FooterNavLink(title: 'Services', route: AppConstants.routeServices),
               const _FooterNavLink(title: 'Solutions', route: AppConstants.routeSolutions),
-              const _FooterNavLink(title: 'Our Work', route: AppConstants.routePortfolio),
               const _FooterNavLink(title: 'Contact', route: AppConstants.routeContact),
             ],
           ),
@@ -166,13 +137,7 @@ class AppFooter extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Branding
-        Text(
-          AppConstants.appName,
-          style: AppTypography.h3.copyWith(
-            color: AppColors.white,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
+        const BrandWordmark(height: 56, onDark: true),
         AppSpacing.vMd,
         Text(
           'Building digital solutions through technology, creativity, and innovation.',
@@ -188,7 +153,6 @@ class AppFooter extends StatelessWidget {
         const _FooterNavLink(title: 'About Us', route: AppConstants.routeAbout),
         const _FooterNavLink(title: 'Services', route: AppConstants.routeServices),
         const _FooterNavLink(title: 'Solutions', route: AppConstants.routeSolutions),
-        const _FooterNavLink(title: 'Our Work', route: AppConstants.routePortfolio),
         const _FooterNavLink(title: 'Contact', route: AppConstants.routeContact),
 
         AppSpacing.vXl,
